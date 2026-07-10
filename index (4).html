@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Happy Birthday Sarah 🩷</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Trebuchet MS',sans-serif;
+}
+
+body{
+height:100vh;
+overflow:hidden;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#050510,#250021,#ff6fa5);
+color:white;
+}
+
+body::before{
+content:"";
+position:absolute;
+width:100%;
+height:100%;
+background-image:radial-gradient(white 1px,transparent 2px);
+background-size:60px 60px;
+animation:stars 15s linear infinite;
+opacity:.5;
+}
+
+@keyframes stars{
+from{transform:translateY(0);}
+to{transform:translateY(80px);}
+}
+
+.heart{
+position:absolute;
+bottom:-50px;
+font-size:25px;
+animation:float 8s linear infinite;
+opacity:.8;
+}
+
+@keyframes float{
+from{
+transform:translateY(0);
+}
+to{
+transform:translateY(-110vh);
+}
+}
+
+.card{
+position:relative;
+z-index:5;
+width:90%;
+max-width:650px;
+max-height:85vh;
+overflow-y:auto;
+padding:35px;
+background:rgba(20,20,35,.75);
+backdrop-filter:blur(15px);
+border:2px solid #ff8fc4;
+border-radius:25px;
+box-shadow:0 0 35px #ff5fa5;
+text-align:center;
+}
+
+h1{
+color:#ffb0d8;
+text-shadow:0 0 20px pink;
+margin-bottom:20px;
+}
+
+p{
+font-size:18px;
+line-height:1.7;
+margin:15px;
+}
+
+button{
+padding:15px 35px;
+border:none;
+border-radius:40px;
+font-size:18px;
+background:linear-gradient(45deg,#ff4f9f,#ff9dd0);
+color:white;
+cursor:pointer;
+margin:10px;
+box-shadow:0 0 20px pink;
+}
+
+.hide{
+display:none;
+}
+
+.loadingbar{
+width:300px;
+height:20px;
+border:2px solid pink;
+border-radius:20px;
+overflow:hidden;
+margin:20px auto;
+}
+
+.loading{
+height:100%;
+width:0%;
+background:#ff8fc4;
+animation:load 3s forwards;
+}
+
+@keyframes load{
+to{
+width:100%;
+}
+}
+
+#gift{
+font-size:100px;
+cursor:pointer;
+animation:bounce 1s infinite;
+}
+
+@keyframes bounce{
+50%{
+transform:translateY(-15px);
+}
+}
+
+.box{
+background:rgba(255,255,255,.1);
+padding:20px;
+border-radius:20px;
+margin:15px 0;
+border:1px solid #ff8fc4;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<script>
+
+for(let i=0;i<40;i++){
+
+let h=document.createElement("div");
+
+h.className="heart";
+
+h.innerHTML=Math.random()>0.5?"💖":"🌹";
+
+h.style.left=Math.random()*100+"vw";
+
+h.style.animationDuration=(5+Math.random()*8)+"s";
+
+document.body.appendChild(h);
+
+}
+
+</script>
+
+<div class="card">
+
+<div id="loadingPage">
+
+<h1>
+⚠️ Accessing Birthday Dimension...
+</h1>
+
+<div class="loadingbar">
+<div class="loading"></div>
+</div>
+
+<p>
+Loading special surprise...
+</p>
+
+</div>
+
+
+<div id="giftPage" class="hide">
+
+<h1>
+🎁 A Surprise Is Waiting...
+</h1>
+
+<div id="gift">
+🎁
+</div>
+
+<p>
+Click the gift
+</p>
+
+</div><div id="readyPage" class="hide">
+
+<h1>
+🖤 Are you ready? 👀
+</h1>
+
+<button onclick="yesClick()">
+💖 YES
+</button>
+
+<button id="noBtn" onclick="noClick()">
+💀 NO
+</button>
+
+</div>
+
+
+
+<div id="investigationPage" class="hide">
+
+<h1>
+🕵️ Secret Birthday Investigation
+</h1>
+
+<p>
+🚨 Mission started...<br>
+Finding clues about Sarah...
+</p>
+
+
+<div class="box">
+
+<h2>🔎 Clue #1 Found</h2>
+
+<p>
+Someone who brings energy and happiness wherever she goes.
+</p>
+
+<p>
+Result:
+<br>
+💃 Dance Power Detected
+</p>
+
+</div>
+
+
+
+<div class="box">
+
+<h2>🔎 Clue #2 Found</h2>
+
+<p>
+A smile that makes people feel happy.
+</p>
+
+<p>
+Result:
+<br>
+🩷 Positive Energy Confirmed
+</p>
+
+</div>
+
+
+
+<div class="box">
+
+<h2>🔎 Clue #3 Found</h2>
+
+<p>
+A dream to become an amazing dance coach.
+</p>
+
+<p>
+Result:
+<br>
+🌟 Future Dream Loading...
+</p>
+
+</div>
+
+
+<button onclick="openRoom()">
+🎁 Unlock Surprise Room
+</button>
+
+
+</div>
+
+
+
+
+<div id="roomPage" class="hide">
+
+<h1>
+🎁 Surprise Room
+</h1>
+
+
+<p>
+✨ Secret message unlocked...
+</p>
+
+
+<div class="box">
+
+<p>
+🌹 Keep following your dreams.
+</p>
+
+<p>
+🦋 Keep being the energetic person you are.
+</p>
+
+<p>
+🌙 Never stop shining.
+</p>
+
+</div>
+
+
+<button onclick="openLetter()">
+💌 Open Letter
+</button>
+
+
+</div>
+
+
+
+
+<div id="letterPage" class="hide">
+
+<h1>
+💌 Dear Sarah 🩷
+</h1>
+
+
+<div class="box">
+
+<p>
+
+Happy 17th Birthday! 🎂✨
+
+<br><br>
+
+I hope your day is filled with happiness, laughter, amazing memories, and everything that makes you smile.
+
+<br><br>
+
+One thing I really admire about you is your energy. Whenever I see you dance, it’s not only about the moves — it’s the happiness, passion, and confidence you put into it. Your dedication shows how much you love dancing, and I hope you never stop chasing that dream.
+
+<br><br>
+
+I really like your energetic personality and your smile. I can’t explain everything in words, but I just feel happy whenever I see your positive energy.
+
+<br><br>
+
+I hope one day you become the amazing dance coach you always dream of being. I believe you can inspire many people because you already have that special energy that motivates others.
+
+<br><br>
+
+Keep dancing, keep laughing, keep being yourself, and never forget how talented and amazing you are.
+
+<br><br>
+
+For this new year of your life, I wish you:
+
+<br><br>
+
+✨ More happiness
+<br>
+✨ More success
+<br>
+✨ More unforgettable memories
+<br>
+✨ More confidence to chase your dreams
+
+<br><br>
+
+Happy Birthday again, Sarah! 🎉🩷
+
+<br><br>
+
+Keep shining and never stop being yourself. 🌙✨
+
+<br><br>
+
+— UV
+
+<br><br>
+
+<button onclick="importantMessage()">
+💌 Important Message
+</button>
+
+</p>
+
+</div>
+
+</div><div id="importantPage" class="hide">
+
+<h1>
+🩷 Important Message
+</h1>
+
+
+<div class="box">
+
+<p>
+
+I don't know how you will feel about this, but I put all my effort into making this for you.
+
+<br><br>
+
+I only know a little bit of coding, so there might be some small mistakes ehehehe 😭💻
+
+<br><br>
+
+But every part of this was made with a lot of effort and thought.
+
+<br><br>
+
+I hope this little birthday surprise makes you smile. ✨
+
+<br><br>
+
+Enjoy your special day, Sarah! 🎂🩷
+
+</p>
+
+</div>
+
+
+</div>
+
+
+
+
+<script>
+
+
+setTimeout(()=>{
+
+document.getElementById("loadingPage").classList.add("hide");
+
+document.getElementById("giftPage").classList.remove("hide");
+
+},3000);
+
+
+
+
+
+document.getElementById("gift").onclick=function(){
+
+document.getElementById("giftPage").classList.add("hide");
+
+document.getElementById("readyPage").classList.remove("hide");
+
+}
+
+
+
+
+
+let noTexts=[
+
+"😒 Hmm... wrong button",
+
+"🤨 Try again Sarah",
+
+"😂 Hmm I think you clicked the wrong button",
+
+"💀 Try again"
+
+];
+
+
+let noIndex=0;
+
+
+
+function noClick(){
+
+let btn=document.getElementById("noBtn");
+
+
+btn.style.position="absolute";
+
+btn.style.left=Math.random()*70+"%";
+
+btn.style.top=Math.random()*70+"%";
+
+
+btn.innerHTML=noTexts[noIndex];
+
+
+noIndex++;
+
+if(noIndex>=noTexts.length){
+
+noIndex=0;
+
+}
+
+}
+
+
+
+
+function yesClick(){
+
+document.getElementById("readyPage").classList.add("hide");
+
+document.getElementById("investigationPage").classList.remove("hide");
+
+}
+
+
+
+
+function openRoom(){
+
+document.getElementById("investigationPage").classList.add("hide");
+
+document.getElementById("roomPage").classList.remove("hide");
+
+}
+
+
+
+
+function openLetter(){
+
+document.getElementById("roomPage").classList.add("hide");
+
+document.getElementById("letterPage").classList.remove("hide");
+
+}
+
+
+
+
+function importantMessage(){
+
+document.getElementById("letterPage").classList.add("hide");
+
+document.getElementById("importantPage").classList.remove("hide");
+
+}
+
+
+</script>
+
+
+</div>
+
+</body>
+</html>
